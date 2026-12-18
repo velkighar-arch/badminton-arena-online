@@ -1,0 +1,22 @@
+{
+  "name": "badminton-arena-online",
+  "version": "0.4.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/rules.js && node test/run.js && node test/assets-check.js",
+    "test:ui": "bash test/run-ui.sh",
+    "test:e2e": "bash test/e2e-room.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

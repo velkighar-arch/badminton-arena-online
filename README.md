@@ -1,0 +1,48 @@
+# Badminton Arena Online
+
+3D mobile-first badminton for browsers (Android Chrome, iPhone Safari, desktop). Node.js + Socket.IO authoritative server, Three.js client, installable PWA.
+
+**Honest status:** gameplay, rules, matchmaking, rooms, invite links, reconnect, rematch, pause/settings, audio, PWA are implemented and automatically tested on one machine (see `TEST_REPORT.md`). The **character art is still placeholder quality** (Mixamo soldier / casual woman, no badminton kit) – see `ASSETS_LICENSES.md`. Tests on real Android/iPhone devices and across the public internet have **not** been done.
+
+## Features
+* Modes: Random 1v1, Random 2v2, Friend room 1v1 / 2v2 (5-letter code + invite link `https://your-site/?room=CODE`), Training vs AI.
+* Server-authoritative engine (`game.js`): movement, stamina, shuttle drag physics, 5 shots (smash, clear, drop, lift, net) + serve, doubles serve rotation, singles/doubles boundaries, 21-point / win-by-2 / cap 30 / best-of-3. **Training vs AI runs the same `game.js` in the browser**, so online and offline rules can't diverge.
+* Reconnect (30 s grace, match pauses), forfeit on leave, rematch, new opponent.
+* Pause / Resume / Settings (graphics, button size, music, sound, install), Customize (male/female, jersey-plate colour, number, name), Share Game (WhatsApp, Messenger, copy, system share), Contact.
+* Generated sound effects and music (Web Audio), winner/defeat music, Home + Play again screen.
+* PWA: `manifest.webmanifest`, `sw.js` (offline shell + cached models), icons incl. Apple touch icon.
+
+## Run locally
+```bash
+npm install
+npm start                # http://localhost:3000
+```
+Two phones on the same Wi-Fi: open `http://<your-PC-IP>:3000`.
+
+## Controls
+Touch: joystick (left), Smash / Clear / Drop / Lift / Net / Dash / Jump (right), ☰ pause.
+Keyboard: WASD move, Space jump, J smash, K clear, L drop, I net, U lift, Shift dash, Esc/P pause.
+
+## Deploy: GitHub → Render (free tier works)
+1. Create a GitHub repo and push: `git init && git add . && git commit -m "Badminton Arena" && git branch -M main && git remote add origin https://github.com/<you>/<repo>.git && git push -u origin main`
+2. On https://render.com → **New + → Blueprint** → select the repo (uses `render.yaml`), or **New + → Web Service** with Build `npm install --omit=dev`, Start `npm start`, Health check `/health`.
+3. Open the `https://<name>.onrender.com` URL. Share-links and invite-links automatically use this public URL. Render provides HTTPS, which the PWA and service worker require. Free instances sleep when idle (first load ~30 s).
+4. WebSockets work on Render out of the box. No database is needed.
+
+### Install on a phone
+* **Android (Chrome):** open the URL → ⋮ → *Install app*, or Settings → *Install app* inside the game.
+* **iPhone (Safari):** open the URL → Share → *Add to Home Screen*.
+
+## Tests
+```bash
+npm test            # rules (48) + sockets/matchmaking (34) + referenced files (18)
+npm run test:ui     # 46 in-browser UI checks  (Linux: xvfb + WebKitGTK, see test/run-ui.sh)
+npm run test:e2e    # two real browser instances: friend room + invite link + reconnect + rematch
+```
+`FAST_TEST=1` (test-only env var) makes the first point win the match so end-of-match flows can be tested quickly. Never set it in production.
+
+## Project layout
+`server.js` Socket.IO server · `game.js` shared rules engine · `public/` client (`index.html`, `chars.js` character system, `sw.js`, `manifest.webmanifest`, `assets/`, `icons/`, `vendor/`) · `test/` automated tests.
+
+## Known limitations
+Placeholder characters; no foot-IK (feet can slide slightly); no change of ends between games, no "let", no racket-net-touch fault; no accounts/leaderboard/database; no lag compensation beyond interpolation; not load-tested.
