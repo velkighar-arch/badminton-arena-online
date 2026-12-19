@@ -8,7 +8,7 @@ function bot(name, tk = tkn()) {
   ['queued', 'lobby', 'start', 'resume', 'toast', 'hit', 'over', 'paused', 'resumed', 'err'].forEach(e => s.on(e, d => {
     b.n[e] = (b.n[e] || 0) + 1; b[e] = d; if (e === 'lobby' && !d.code && !b.rr) { b.rr = 1; s.emit('ready') } if (e === 'start' || e === 'resume') b.start = d;
   }));
-  s.on('s', d => { b.snaps++; b.last = d }); return b;
+  s.on('s', d => { b.snaps++; b.last = Object.assign(b.last || {}, d) }); return b;   // snapshots carry score/clock fields only when they change: keep the last known values
 }
 (async () => {
   // 1) Random 1v1 + a full rally resolving to a point

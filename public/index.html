@@ -9,11 +9,11 @@
 :root{--bg:#0a1424;--fg:#f4f7fb;--ac:#3ee0a8;--hot:#ff8a3d;--bs:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--fg:#f4f7fb}}
 :root[data-theme="dark"]{--bg:#0a1424;--fg:#f4f7fb}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .o{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-#menu{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 70%);align-items:flex-start;padding-left:7vw}
+#menu{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 70%);align-items:flex-start;padding-left:max(7vw,calc(env(safe-area-inset-left,0px) + 14px))}
 h1{margin:0;font-size:clamp(28px,6vw,54px);line-height:1;font-weight:900;font-style:italic;letter-spacing:-1px}
 h1 small{display:block;font-size:.38em;font-style:normal;font-weight:400;letter-spacing:1px;color:var(--ac);margin-top:6px}
 button{font:inherit;color:var(--fg);border:0;cursor:pointer;touch-action:none}
@@ -24,21 +24,21 @@ button{font:inherit;color:var(--fg);border:0;cursor:pointer;touch-action:none}
 #sb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#0a1424cc;border:1px solid #ffffff2a;border-radius:14px;padding:5px 14px;font-weight:700;font-size:15px}
 #sb span{font-size:26px;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
 #inf{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);font-size:12px;opacity:.85;white-space:nowrap}
-#pm{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;width:40px;height:40px;border-radius:50%;background:#0a1424cc;pointer-events:auto;font-size:18px}
+#pm{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;background:#0a1424cc;pointer-events:auto;font-size:18px}
 #toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:clamp(22px,5vw,40px);font-weight:900;font-style:italic;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s;white-space:nowrap}
-#js{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff3a;pointer-events:auto;transform:scale(var(--bs));transform-origin:left bottom}
+#js{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff3a;pointer-events:auto;transform:scale(calc(var(--bs)*var(--fit,1)));transform-origin:left bottom}
 #kn{position:absolute;left:45px;top:45px;width:50px;height:50px;border-radius:50%;background:#ffffff66}
-#bt{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:270px;height:250px;transform:scale(var(--bs));transform-origin:right bottom}
-#bt button{position:absolute;border-radius:50%;background:#0a1424b8;border:2px solid #ffffff44;font-weight:800;font-size:12px;pointer-events:auto;padding:0}
+#bt{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:240px;height:240px;transform:scale(calc(var(--bs)*var(--fit,1)));transform-origin:right bottom}
+#bt button{position:absolute;border-radius:50%;background:#0a1424b8;border:2px solid #ffffff44;font-weight:800;font-size:12px;pointer-events:auto;padding:0;touch-action:none}
 #bt button.on{background:var(--hot);color:#2a1200}
-#bt [data-k=smash]{right:0;bottom:0;width:88px;height:88px;background:#ff8a3dcc;color:#2a1200;font-size:15px}
-#bt [data-k=clear]{right:100px;bottom:4px;width:62px;height:62px}
-#bt [data-k=drop]{right:84px;bottom:76px;width:62px;height:62px}
-#bt [data-k=lift]{right:8px;bottom:100px;width:62px;height:62px}
-#bt [data-k=net]{right:92px;bottom:148px;width:56px;height:56px}
-#bt [data-k=jump]{right:14px;bottom:176px;width:56px;height:56px}
-#bt [data-k=dash]{right:176px;bottom:70px;width:58px;height:58px}
-#stb{position:absolute;right:166px;bottom:136px;width:70px;height:6px;background:#ffffff30;border-radius:3px}
+#bt [data-k=smash]{right:0;bottom:0;width:92px;height:92px;background:#ff8a3dcc;color:#2a1200;font-size:16px}
+#bt [data-k=clear]{right:108px;bottom:8px;width:64px;height:64px}
+#bt [data-k=drop]{right:86px;bottom:80px;width:64px;height:64px}
+#bt [data-k=lift]{right:8px;bottom:104px;width:64px;height:64px}
+#bt [data-k=net]{right:97px;bottom:155px;width:58px;height:58px}
+#bt [data-k=jump]{right:17px;bottom:177px;width:58px;height:58px}
+#bt [data-k=dash]{right:173px;bottom:69px;width:62px;height:62px}
+#stb{position:absolute;right:172px;bottom:138px;width:64px;height:6px;background:#ffffff30;border-radius:3px}
 #stb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:3px}
 #rot{display:none;z-index:9;background:var(--bg);font-size:18px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
@@ -48,12 +48,12 @@ button{font:inherit;color:var(--fg);border:0;cursor:pointer;touch-action:none}
 #cr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:10px;align-items:center;background:#0a1424d0;border:1px solid #ffffff2a;border-radius:16px;padding:8px 10px;z-index:3}
 #crimg{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}#cr small{display:block;opacity:.8;font-size:11px;margin-bottom:4px}
 #cr .row{margin-bottom:6px}.ib{background:#ffffff18;border:1px solid #ffffff30;border-radius:10px;padding:5px 9px;font-size:13px}#cr .mb{min-width:0;text-align:center;padding:7px 10px;font-size:13px;width:100%}
-#pm2{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:60px;width:40px;height:40px;border-radius:50%;background:#0a1424cc;pointer-events:auto;font-size:18px}
+#pm2{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(60px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;background:#0a1424cc;pointer-events:auto;font-size:18px}
 a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
 #end{background:#0a1424e8}#end.win{background:radial-gradient(circle at 50% 28%,#8a6400f0,#0a1424f4 72%)}#end h1{font-size:clamp(28px,6vw,52px)}#end.win h1{color:#ffd23f;text-shadow:0 0 24px #ffb020}
 .cfp{position:absolute;top:-8%;font-size:26px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff6;padding:0;min-width:0}.sw.on{border-color:#fff;box-shadow:0 0 0 3px var(--ac)}
-#cus{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 65%);align-items:flex-start;padding-left:7vw}
+#cus{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 65%);align-items:flex-start;padding-left:max(7vw,calc(env(safe-area-inset-left,0px) + 14px))}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="menu" class="o">
@@ -107,7 +107,7 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
 <div id="rot" class="o">📱 ফোন আড়াআড়ি (Landscape) করে ঘোরান</div>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/GLTFLoader.js"></script><script src="vendor/SkeletonUtils.js"></script><script src="chars.js"></script>
-<script src="game.js"></script>
+<script src="game.js"></script><script src="netsync.js"></script>
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const E=id=>document.getElementById(id),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -239,17 +239,21 @@ function simTo(h=1.2){const q=sh.p.clone(),v=sh.v.clone();for(let n=0;n<400&&q.y
 function upd(dt){if(!NET)return;if(LOCAL){if(!PAUSED){aiThink(dt);LOCAL.tick(dt)}snap=LOCAL.snapshot();snapT=performance.now()}netUpd(dt)}
 // render
 let ct=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.033,(t-frame.l)/1000||0);frame.l=t;upd(dt);
+const FQ={n:0,s:0,skip:4};
+function frame(t){requestAnimationFrame(frame);const rd=(t-frame.l)/1000||0,dt=Math.min(.033,rd);frame.l=t;RDT=rd;upd(dt);
+ if(st!=='menu'&&!PAUSED&&!window.NOAUTOQ&&rd>0&&rd<.5&&!document.hidden){if(FQ.skip>0)FQ.skip-=rd;else{FQ.n++;FQ.s+=rd;if(FQ.s>=3){const fps=FQ.n/FQ.s;FQ.n=0;FQ.s=0;if(fps<38&&Q>0){Q--;setQ();FQ.skip=2}}}}   // auto-lower graphics on slow phones (never raises it again)
+
  mod.forEach((o,i)=>{const p=pl[i];o.g.position.set(p.x,p.y,p.z);if(p.y>.06&&!o.air){o.air=1;if(st!=='menu')sfx('jump')}else if(p.y<.02&&o.air){o.air=0;if(st!=='menu')sfx('land')};const f=st==='menu'?(i?-1:1):p.s;o.g.rotation.y=f>0?Math.PI:0;if(o.u){o.u(p,dt);return}
   const mvg=Math.sin(p.ph)*.7,air=p.y>.05?1:0,h1=air?-.5:mvg,h2=air?.4:-mvg;o.l1.rotation.x=h1;o.l2.rotation.x=h2;o.k1.rotation.x=Math.max(0,h1)*1.2+.12+air*.6;o.k2.rotation.x=Math.max(0,h2)*1.2+.12+air*.6;
   const sw=p.sw>0?Math.sin(p.sw/.3*Math.PI):0;o.arm.rotation.x=-1-1.9*sw;o.arm.rotation.z=.2;o.el.rotation.x=-.9+.6*sw;o.la.rotation.x=-.5-.8*sw;o.g.position.y+=Math.abs(Math.sin(p.ph))*.025*(1-air)})
  shG.position.copy(sh.p);if(sh.live&&sh.v.lengthSq()>1)shG.lookAt(sh.p.clone().add(sh.v));
  mark.visible=sh.live&&st==='rally';if(mark.visible){const q=simTo(.02);mark.position.set(q.x,.03,q.z)}
  if(st==='menu'){ct+=dt*.15;pl[0].x=-1.6;pl[0].z=1;pl[1].x=1.6;pl[1].z=1.4;sh.p.set(0,2,0);cam.position.set(Math.sin(ct)*7,2.4,Math.cos(ct)*7+1);cam.lookAt(0,1.2,1)}
- else{const p=pl[ME],tgt=V(p.x*.6,4.6,p.z+6.9);cam.position.lerp(tgt,Math.min(1,dt*4));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
-  const look=V(p.x*.3,.8,-2.5);if(sh.live)look.lerp(sh.p,.3);cam.lookAt(look)}
+ else{const p=pl[ME],cz=9+p.z*.5,tgt=V(p.x*.42,6.5,cz);cam.position.lerp(tgt,Math.min(1,dt*5));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
+  const look=V(p.x*.25,.2,cz-9.5);if(sh.live){look.x=lerp1(look.x,sh.p.x,.15);look.y=lerp1(look.y,Math.min(sh.p.y,4),.2);look.z=lerp1(look.z,sh.p.z,.15)}cam.lookAt(look)}   // framing keeps the whole court (own baseline to far baseline) in view
  if(window.DBGCAM){cam.position.copy(DBGCAM.p);cam.lookAt(DBGCAM.t)}R.render(S,cam)}
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setPixelRatio([1,Math.min(devicePixelRatio,1.5),Math.min(devicePixelRatio,2)][Q])}
+const lerp1=(a,b,f)=>a+(b-a)*f;
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1.6?56:52;cam.updateProjectionMatrix();document.documentElement.style.setProperty('--fit',Math.max(.68,Math.min(1.15,innerHeight/440)).toFixed(3));R.setPixelRatio([1,Math.min(devicePixelRatio,1.5),Math.min(devicePixelRatio,2)][Q])}
 function setQ(){R.shadowMap.enabled=Q>0;R.shadowMap.type=Q>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;L.shadow.mapSize.set(Q>1?2048:1024,Q>1?2048:1024);if(L.shadow.map){L.shadow.map.dispose();L.shadow.map=null}L.castShadow=Q>0;S.traverse(o=>{if(o.material)o.material.needsUpdate=true});E('gq').textContent='Graphics: '+['Low','Medium','High'][Q];size()}
 E('gq').onclick=()=>{Q=(Q+1)%3;setQ()};
 E('bsz').onclick=()=>{BS=BS===1?1.25:BS===1.25?.8:1;document.documentElement.style.setProperty('--bs',BS);E('bsz').textContent='Button size: '+(BS===1?'Medium':BS>1?'Large':'Small')};
@@ -259,8 +263,9 @@ E('tomenu').onclick=toMenu;E('pm').onclick=toMenu;
 
 // ===== ONLINE (Socket.IO) =====
 let lastQ=0,ME=0,NET=null,snap=null,snapT=0,sendT=0,mir=false,inLobby=false,autoR=false;
+const SB=new NetSync.SnapBuf(),PR=new NetSync.Predictor();let newSnap=null,ownSw=0,ownCd=0,RDT=.016,lastIn={mx:9,mz:9,d:-1},lastInT=0;
 const tk=(()=>{try{let v=sessionStorage.getItem('tk');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('tk',v)}return v}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}})();
-const sock=io({reconnection:true,reconnectionDelay:400,reconnectionDelayMax:3000});
+const sock=io({transports:['websocket','polling'],reconnection:true,reconnectionDelay:400,reconnectionDelayMax:3000});
 const nm=()=>E('nick').value.trim().slice(0,14),show=(id,v)=>{E(id).hidden=!v},esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const go=a=>['menu','srch','lob','end'].forEach(i=>show(i,i===a));
 function note(t){E('conn').textContent=t;show('conn',true);clearTimeout(note.t);note.t=setTimeout(()=>show('conn',false),3200)}
@@ -269,24 +274,38 @@ sock.on('connect',()=>{sock.emit('auth',{token:tk,...who()});show('conn',false);
 sock.on('disconnect',()=>{E('conn').textContent='সংযোগ বিচ্ছিন্ন — আবার যুক্ত হচ্ছে…';show('conn',true)});
 sock.on('connect_error',()=>{E('conn').textContent='সার্ভারে যুক্ত হওয়া যাচ্ছে না…';show('conn',true)});
 sock.on('queued',d=>{go('srch');E('stx').textContent='খেলোয়াড় খোঁজা হচ্ছে… ('+d.have+'/'+d.need+')'});
-sock.on('lobby',d=>{if(NET)return;inLobby=true;go('lob');E('lc').textContent=d.code||'Match Found!';show('lx',!!d.code);show('rdy',!!d.code);
+sock.on('lobby',d=>{if(NET)return;if(!inLobby)E('rdy').disabled=false;inLobby=true;go('lob');E('lc').textContent=d.code||'Match Found!';show('lx',!!d.code);show('rdy',!!d.code);
  E('lpl').innerHTML=d.players.map((p,i)=>(i+1)+'. '+esc(p.name)+' '+(p.ready?'✅':'…')+(d.n===4?(i<2?' (Team A)':' (Team B)'):'')).join('<br>')+(d.players.length<d.n?'<br>অপেক্ষা: '+(d.n-d.players.length)+' জন':'');
  if(!d.code&&!autoR){autoR=true;sock.emit('ready')}});
-function startNet(d){music('match');buildChars(d.names.map((n,i)=>Object.assign({},(d.looks||[])[i]||{},{name:n})),d.n);NET={n:d.n,idx:d.idx,names:d.names};ME=d.idx;mir=d.idx>=d.n/2;snap=null;inLobby=false;
+function startNet(d){SB.reset();PR.reset(0,0);newSnap=null;ownSw=ownCd=0;lastIn={mx:9,mz:9,d:-1};sendT=0;music('match');buildChars(d.names.map((n,i)=>Object.assign({},(d.looks||[])[i]||{},{name:n})),d.n);NET={n:d.n,idx:d.idx,names:d.names};ME=d.idx;mir=d.idx>=d.n/2;snap=null;inLobby=false;
  ['menu','srch','lob','end'].forEach(i=>show(i,false));show('hud',true);show('conn',false);mod.forEach((o,i)=>o.g.visible=i<d.n);st='rally';sh.live=false;
  const my=mir?1:0,tm=t=>d.names.filter((_,i)=>(i>=d.n/2?1:0)===t).join(' / ');E('nb0').textContent=tm(my);E('nb1').textContent=tm(1-my);}
 sock.on('start',startNet);sock.on('resume',startNet);
-sock.on('s',d=>{if(!NET)return;snap=d;snapT=performance.now()});
+sock.on('s',d=>{if(!NET||LOCAL)return;const now=performance.now(),x=SB.push(d,now);if(x){snap=x;snapT=now;newSnap=x}});
 function onToast(d){if(!NET)return;const my=mir?1:0;if(d.k==='serve')toast(d.t===my?'Your team serves':'Opponent serves');else{toast((d.w===my?'You':'Opponent')+' +1 · '+d.m);sfx(d.m==='Net'?'net':(d.w===my?'pt_w':'pt_l'))}}sock.on('toast',onToast);
-function onHit(d){if(!NET)return;const p=pl[d.i];if(p){p.sw=.3;p.shot=d.t}sfx(d.t==='smash'?'smash':(d.t==='drop'||d.t==='net'||d.t.startsWith('sv')?'soft':'hit'));if(d.t==='smash')shake=.5}sock.on('hit',onHit);
+function onHit(d){if(!NET)return;const p=pl[d.i],own=d.i===ME;if(p){p.shot=d.t;if(LOCAL||own){p.sw=.3;if(own)ownSw=.3}}
+ const fx=()=>{sfx(d.t==='smash'?'smash':(d.t==='drop'||d.t==='net'||d.t.startsWith('sv')?'soft':'hit'));if(d.t==='smash')shake=.5};if(LOCAL||own)fx();else setTimeout(fx,SB.delay*1000)}sock.on('hit',onHit);
 function onOver(d){if(!NET)return;NET.over=true;const my=mir?1:0;show('hud',false);showEnd(d.win===my,'Games '+d.g[my]+' – '+d.g[1-my]+(d.ff?' (forfeit)':''),'আপনি জিতেছেন! 🏆','প্রতিপক্ষ জিতেছে');const ag=E('again');ag.disabled=false;ag.textContent=LOCAL?'↻ Play again':'↻ Rematch';show('again',!d.ff);show('newopp',!LOCAL&&!!lastQ)}sock.on('over',onOver);
 sock.on('rematchVotes',d=>{if(NET&&NET.over)E('fin').textContent='Rematch: '+d.have+'/'+d.need+' ready'});
 sock.on('peerleft',()=>{if(NET&&NET.over){show('again',false);note('প্রতিপক্ষ চলে গেছে — Rematch সম্ভব নয়')}});
 sock.on('paused',d=>{E('conn').textContent=d.name+' সংযোগ হারিয়েছে — '+d.secs+' সেকেন্ড অপেক্ষা…';show('conn',true)});
 sock.on('resumed',()=>show('conn',false));sock.on('err',d=>note(d.msg));
-function sendIn(mx,mz,d){if(PAUSED){mx=mz=d=0}if(LOCAL){const p=LOCAL.P[0];p.mx=mx;p.mz=mz;p.dash=d}else sock.volatile.emit('in',{mx,mz,d})}
-function netAct(k){if(!NET||!snap||NET.over||PAUSED)return;pl[ME].shot=k;const ax=Math.abs(jx)>.3?(mir?-1:1)*jx*2.3:null;if(LOCAL)LOCAL.act(0,k,ax);else sock.emit('act',{k,ax})}
+function sendIn(mx,mz,d){if(PAUSED){mx=mz=d=0}if(LOCAL){const p=LOCAL.P[0];p.mx=mx;p.mz=mz;p.dash=d}else if(sock.connected){const now=performance.now();if(mx!==lastIn.mx||mz!==lastIn.mz||d!==lastIn.d||now-lastInT>=250){lastIn={mx,mz,d};lastInT=now;sock.emit('in',{mx,mz,d})}}}   // only on change + 4 Hz heartbeat (server stops a player after 0.7 s of silence)
+function netAct(k){if(!NET||!snap||NET.over||PAUSED)return;pl[ME].shot=k;const ax=Math.abs(jx)>.3?(mir?-1:1)*jx*2.3:null;if(LOCAL)LOCAL.act(0,k,ax);else if(sock.connected){if(k!=='jump'&&snap.ph==='rally'&&ownCd<=0){ownSw=.3;ownCd=.35}sock.emit('act',{k,ax})}}
+function onlineUpd(dt,n,my,sg){const now=performance.now(),sm=SB.sample(now);if(!sm)return;const L=SB.last,mv=L.ph==='rally'||L.ph==='point',rd=Math.min(.1,RDT||.016);
+ for(let i=0;i<n;i++){const p=pl[i],q=sm.pl[i];if(!q)continue;p.s=((i>=n/2?1:0)===my)?1:-1;
+  if(i!==ME){p.x=sg*q[0];p.z=sg*q[1];p.y=q[2];p.sw=q[3];p.ph=q[4];continue}      // other players: interpolated server state (rendered ~80 ms in the past, never jumps)
+  const Lq=L.p[i];p.y=Lq[2];let mx=jx+(Ky.d?1:0)-(Ky.a?1:0),mz=jy+(Ky.s?1:0)-(Ky.w?1:0);const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}mx=Math.round(mx*20)/20;mz=Math.round(mz*20)/20;
+  const dsh=dashHeld&&L.st[i]>0&&!L.ex[i]&&m>.1,sp=dsh?6.6:4.3;
+  if(mv&&!PAUSED){if(!PR.active){PR.reset(p.x,p.z);PR.active=true}PR.step(now,rd,mx,mz,sp);       // own player: moves instantly from local input ...
+   if(newSnap){PR.reconcile(sg*newSnap.p[i][0],sg*newSnap.p[i][1],newSnap.t,SB.off);newSnap=null}   // ... and is gently pulled toward the authoritative position
+   const v=PR.vis(rd);p.x=v[0];p.z=v[1];p.ph+=Math.hypot(mx,mz)*sp*rd*2.2}
+  else{PR.active=false;newSnap=null;const k=Math.min(1,rd*12);p.x+=(sg*Lq[0]-p.x)*k;p.z+=(sg*Lq[1]-p.z)*k}
+  ownSw=Math.max(0,ownSw-rd);ownCd=Math.max(0,ownCd-rd);p.sw=Math.max(Lq[3],ownSw);
+  sendT-=rd;if(sendT<=0){sendT=.033;sendIn(sg*mx,sg*mz,dsh?1:0)}}
+ const h=sm.sh;sh.p.set(sg*h[0],h[1],sg*h[2]);sh.v.set(sg*h[3],h[4],sg*h[5]);sh.live=!!h[6]}
 function netUpd(dt){if(!snap||NET.over)return;const s=snap,n=NET.n,my=mir?1:0,sg=mir?-1:1;
+ if(!LOCAL)onlineUpd(dt,n,my,sg);else{
  for(let i=0;i<n;i++){const p=pl[i],q=s.p[i],X=sg*q[0],Z=sg*q[1];p.y=q[2];p.sw=q[3];p.s=((i>=n/2?1:0)===my)?1:-1;
   if(i===ME){const mv=s.ph==='rally'||s.ph==='point';let mx=jx+(Ky.d?1:0)-(Ky.a?1:0),mz=jy+(Ky.s?1:0)-(Ky.w?1:0);const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}
    const dsh=dashHeld&&s.st[i]>0&&!s.ex[i]&&m>.1;if(mv&&!PAUSED)move(p,mx,mz,dsh?6.6:4.3,dt);
@@ -294,9 +313,12 @@ function netUpd(dt){if(!snap||NET.over)return;const s=snap,n=NET.n,my=mir?1:0,sg
    sendT-=dt;if(sendT<=0){sendT=.033;sendIn(sg*mx,sg*mz,dsh?1:0)}
   }else{const k=Math.min(1,dt*15);p.x+=(X-p.x)*k;p.z+=(Z-p.z)*k;p.ph=q[4]}}
  const a=Math.min(.1,(performance.now()-snapT)/1000),h=s.sh;
- sh.p.lerp(V(sg*(h[0]+h[3]*a),h[1]+h[4]*a,sg*(h[2]+h[5]*a)),Math.min(1,dt*25));sh.v.set(sg*h[3],h[4],sg*h[5]);sh.live=!!h[6];
+ sh.p.lerp(V(sg*(h[0]+h[3]*a),h[1]+h[4]*a,sg*(h[2]+h[5]*a)),Math.min(1,dt*25));sh.v.set(sg*h[3],h[4],sg*h[5]);sh.live=!!h[6];}
  E('s0').textContent=s.sc[my];E('s1').textContent=s.sc[1-my];
  E('inf').textContent='Game '+s.gno+' · wins '+s.g[my]+'-'+s.g[1-my]+' · '+(s.mt/60|0)+':'+String(s.mt%60).padStart(2,'0')+(s.ph==='count'?' · শুরু হচ্ছে…':'')}
+setInterval(()=>{if(!NET||LOCAL||!sock.connected)return;const t0=performance.now();sock.volatile.emit('pg',()=>PR.pushRtt(performance.now()-t0))},1000);   // round-trip time for movement prediction
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&NET&&!LOCAL){jx=jy=0;jid=null;dashHeld=false;kn.style.transform='';lastIn={mx:9,mz:9,d:-1};if(sock.connected)sock.emit('in',{mx:0,mz:0,d:0})}});
+addEventListener('contextmenu',e=>e.preventDefault());
 function netLeave(){if((NET&&!LOCAL)||inLobby)sock.emit('leave');LOCAL=null;PAUSED=false;NET=null;snap=null;ME=0;inLobby=false;autoR=false;mod.forEach((o,i)=>o.g.visible=i<2);pl[0].s=1;pl[1].s=-1;show('again',true);show('conn',false);show('srch',false);show('lob',false);E('nb0').textContent='YOU';E('nb1').textContent='AI'}
 E('q1').onclick=()=>{lastQ=1;autoR=false;sock.emit('queue',{mode:1,...who()});go('srch');E('stx').textContent='খেলোয়াড় খোঁজা হচ্ছে…'};
 E('q2').onclick=()=>{lastQ=2;autoR=false;sock.emit('queue',{mode:2,...who()});go('srch');E('stx').textContent='খেলোয়াড় খোঁজা হচ্ছে…'};
@@ -354,6 +376,6 @@ E('ct').onclick=()=>show('cpn',true);E('cx').onclick=()=>show('cpn',false);
 function audSave(){try{localStorage.setItem('aud',JSON.stringify(AUD))}catch(e){}vol();E('tm').style.opacity=AUD.m?1:.4;E('ts').style.opacity=AUD.s?1:.4;E('pm2').textContent=(AUD.m||AUD.s)?'🔊':'🔇';E('stm').textContent='Music: '+(AUD.m?'On':'Off');E('sts').textContent='Sound: '+(AUD.s?'On':'Off')}
 E('tm').onclick=()=>{AUD.m^=1;audSave()};E('ts').onclick=()=>{AUD.s^=1;audSave()};E('pm2').onclick=()=>{AUD.m=AUD.s=(AUD.m||AUD.s)?0:1;audSave()};audSave();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-addEventListener('resize',size);setQ();requestAnimationFrame(frame);
+addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));if(window.visualViewport)visualViewport.addEventListener('resize',size);setQ();requestAnimationFrame(frame);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 </script></body></html>

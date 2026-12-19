@@ -19,7 +19,7 @@
     });
   };
   const find = (g, n) => g.animations.find(c => c.name.toLowerCase() === n.toLowerCase());
-  const bonesOf = m => { const B = {}; m.traverse(o => { if (o.isBone) B[o.name.replace(/^mixamorig:?/, '')] = o }); return B };
+  const bonesOf = m => { const B = {}; m.traverse(o => { if (o.isBone || /^mixamorig/.test(o.name)) B[o.name.replace(/^mixamorig:?/, '')] = o }); return B };
   const nodesOf = r => { const m = {}, list = []; r.traverse(o => { if (/^mixamorig/.test(o.name)) { m[o.name.replace(/^mixamorig:?/, '')] = o; list.push(o) } }); return { m, list } };
   // Re-target a clip between skeletons whose rest orientation/units differ: world-space delta from rest, re-expressed in the target hierarchy.
   function bake(srcScene, srcClip, dstScene) {
@@ -40,8 +40,12 @@
     return new T.AnimationClip(srcClip.name, srcClip.duration, DN.list.map(o => new T.QuaternionKeyframeTrack(o.name + '.quaternion', times, vals[o.name])));
   }
   function prep() {
-    const need = (k, n) => { const c = find(CH.assets[k], n); if (!c) throw new Error('missing clip ' + n); return c };
-    CH.bank = {}; ['m', 'f'].forEach(k => CH.bank[k] = { idle: need(k, 'Idle'), walk: need(k, 'Walk'), run: need(k, 'Run'), win: need(k, 'Win'), lose: null });
+    const m = CH.assets.m, f = CH.assets.f, need = (c, n) => { if (!c) throw new Error('missing clip ' + n); return c };
+    const mi = need(find(m, 'Idle'), 'Idle'), mw = need(find(m, 'Walk'), 'Walk'), mr = need(find(m, 'Run'), 'Run'), fs = need(find(f, 'SambaDance'), 'Samba');
+    CH.bank = {
+      m: { idle: mi, walk: mw, run: mr, win: find(m, 'SambaDance') || bake(f.scene, fs, m.scene), lose: mi },
+      f: { idle: find(f, 'Idle') || bake(m.scene, mi, f.scene), walk: find(f, 'Walk') || bake(m.scene, mw, f.scene), run: find(f, 'Run') || bake(m.scene, mr, f.scene), win: fs, lose: null }
+    };
   }
   // ---------- props ----------
   function racketMesh(col) {
@@ -106,12 +110,13 @@
     model.updateMatrixWorld(true); const B = bonesOf(model), wp = n => new T.Vector3().setFromMatrixPosition(B[n].matrixWorld), fy = Math.min(wp('LeftFoot').y, wp('RightFoot').y), hd = wp('Head'), hp = wp('Hips');
     const sc = H * .89 / (hd.y - fy), ank0 = .045 * H;                        // Head-bone to ankle spans ~89% of body height on Mixamo rigs
     model.scale.multiplyScalar(sc); model.position.set(-hp.x * sc, ank0 - fy * sc, -hp.z * sc);
-    model.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true } });
+    const shirtMat = new T.MeshStandardMaterial({ color: CH.TINTS[(look.c | 0) % 8], roughness: .85, metalness: 0 });   // per-player jersey colour
+    model.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material && o.material.name === 'shirt') o.material = shirtMat } });
     const mx = new T.AnimationMixer(model), act = {}, W = {}, bank = Object.assign({}, CH.bank[k]); bank.lose = bank.lose || bank.idle;
     ['idle', 'walk', 'run', 'win'].forEach(n => { const a = mx.clipAction(bank[n]);   // each state needs its own distinct clip (clipAction() caches per clip)
       a.play(); a.enabled = true; a.setEffectiveWeight(0); act[n] = a; W[n] = 0 }); W.idle = 1; act.idle.setEffectiveWeight(1);
     const rk = racketMesh(CH.TINTS[(look.c | 0) % 8]); B.RightHand.add(rk);
-    const dc = decal(look.name, look.n == null ? 7 : look.n, CH.TINTS[(look.c | 0) % 8]); dc.position.set(0, 1.27 * KS, (k === 'f' ? -.125 : -.17) * KS); dc.rotation.y = Math.PI; wrap.add(dc);
+    const dc = decal(look.name, look.n == null ? 7 : look.n, CH.TINTS[(look.c | 0) % 8]); dc.position.set(0, 1.27 * KS, -.112 * KS); dc.rotation.y = Math.PI; wrap.add(dc);
     const c = { g, wrap, model, B, ank0, baseY: model.position.y, shiftY: 0, mx, act, W, rk, v: 0, lx: null, lz: null, yaw: 0, hT: V(...READY.h), rT: V(...READY.r), lT: V(.30, 1.15, .3), swing: 0, shot: 'clear', back: false, air: 0, land: 0, legW: 0, prevAir: false, mood: null, force: null };
     c.u = (p, dt, shp) => update(c, p, dt, shp, KS); return c;
   };

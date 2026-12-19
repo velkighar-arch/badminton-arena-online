@@ -1,10 +1,10 @@
 'use strict';
-const express = require('express'), http = require('http'), path = require('path'), crypto = require('crypto'), { Server } = require('socket.io'), { Match } = require('./game');
+const express = require('express'), http = require('http'), path = require('path'), crypto = require('crypto'), { performance } = require('perf_hooks'), { Server } = require('socket.io'), { Match } = require('./game');
 const app = express(); app.get('/health', (q, r) => r.send('ok')); app.get('/game.js', (q, r) => r.sendFile(path.join(__dirname, 'game.js')));   // same engine runs in the browser for Training vs AI
 app.get('/manifest.webmanifest', (q, r) => r.type('application/manifest+json').sendFile(path.join(__dirname, 'public', 'manifest.webmanifest')));
 app.get('/sw.js', (q, r) => r.set('Cache-Control', 'no-cache').type('application/javascript').sendFile(path.join(__dirname, 'public', 'sw.js')));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
-const srv = http.createServer(app), io = new Server(srv, { pingInterval: 4000, pingTimeout: 8000, maxHttpBufferSize: 1e4 });
+const srv = http.createServer(app), io = new Server(srv, { pingInterval: 4000, pingTimeout: 8000, maxHttpBufferSize: 1e4, perMessageDeflate: false });
 const rooms = new Map(), sess = new Map(), Q = { 1: [], 2: [] }, RESUME_MS = +process.env.RESUME_MS || 30000;
 const clean = s => String(s || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 14);
 const mkCode = () => { let c; do { c = Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[crypto.randomInt(32)]).join('') } while (rooms.has(c)); return c };
@@ -56,7 +56,7 @@ io.on('connection', s => {
   });
   s.on('create', d => { const ss = ses(s); if (!ss) return; setName(ss, d); if (ss.room) leave(ss); const r = newRoom(d && d.n === 4 ? 4 : 2, true); add(r, ss); lobby(r) });
   s.on('join', d => {
-    const ss = ses(s); if (!ss) return; setName(ss, d); const r = rooms.get(String(d && d.code || '').toUpperCase().slice(0, 5));
+    const ss = ses(s); if (!ss) return; setName(ss, d); const r = rooms.get(String(d && d.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5));
     if (!r || !r.priv || r.done) return s.emit('err', { msg: 'Room পাওয়া যায়নি' });
     if (r.pl.includes(ss.tk)) return lobby(r); if (r.m) return s.emit('err', { msg: 'ম্যাচ শুরু হয়ে গেছে' }); if (r.pl.length >= r.n) return s.emit('err', { msg: 'Room ভর্তি' });
     if (ss.room) leave(ss); add(r, ss); lobby(r);
@@ -67,7 +67,8 @@ io.on('connection', s => {
     r.rematch.add(ss.tk); io.to(r.id).emit('rematchVotes', { have: r.rematch.size, need: r.n });
     if (r.rematch.size === r.n) { clearTimeout(r.del); r.done = false; r.rematch.clear(); r.ready.clear(); begin(r) }
   });
-  s.on('in', d => { const ss = ses(s), r = ss && rooms.get(ss.room); if (!r || !r.m || !d) return; const p = r.m.P[ss.idx]; if (!p) return; p.mx = +d.mx || 0; p.mz = +d.mz || 0; p.dash = d.d ? 1 : 0 });
+  s.on('in', d => { const ss = ses(s), r = ss && rooms.get(ss.room); if (!r || !r.m || !d) return; const p = r.m.P[ss.idx]; if (!p) return; const mx = +d.mx, mz = +d.mz; p.mx = isFinite(mx) ? Math.max(-1, Math.min(1, mx)) : 0; p.mz = isFinite(mz) ? Math.max(-1, Math.min(1, mz)) : 0; p.dash = d.d ? 1 : 0; p.inT = performance.now() });
+  s.on('pg', cb => { if (typeof cb === 'function') cb() });     // app-level ping: the client measures round-trip time for movement prediction
   s.on('act', d => { const ss = ses(s), r = ss && rooms.get(ss.room); if (!r || !r.m || r.done || !d) return; r.m.act(ss.idx, d.k, d.ax == null ? null : +d.ax) });
   s.on('cancel', () => { const ss = ses(s); ss && leave(ss) }); s.on('leave', () => { const ss = ses(s); ss && leave(ss) });
   s.on('disconnect', () => {
@@ -78,6 +79,25 @@ io.on('connection', s => {
     r.dc = setTimeout(() => { const off = r.pl.map(t => sess.get(t)).find(x => !x.online); finish(r, off ? 1 - r.m.P[off.idx].t : 0, true) }, RESUME_MS);
   });
 });
-let n = 0; setInterval(() => { n++; for (const r of rooms.values()) { if (!r.m || r.done) continue; r.m.tick(1 / 60); if (n % 2 === 0) io.to(r.id).volatile.emit('s', r.m.snapshot()) } }, 1000 / 60);
+// ---- game loop: fixed 60 Hz simulation driven by real elapsed time (no slow-down when the host is busy), compact 30 Hz snapshots ----
+const STEP = 1 / 60, SNAP_EVERY = +process.env.SNAP_EVERY || 2, r2 = v => Math.round(v * 100) / 100;
+function snap(r, full) {
+  const m = r.m, sh = m.sh, mk = m.sc[0] + ',' + m.sc[1] + ',' + m.g[0] + ',' + m.g[1] + ',' + m.gno + ',' + Math.floor(m.mt) + ',' + m.srv;
+  const o = { t: Math.round(performance.now()), ph: m.phase,
+    p: m.P.map(p => [r2(p.x), r2(p.z), r2(p.y), r2(p.sw), r2(p.ph)]), q: m.P.map(p => Math.round(p.st) * 2 + (p.ex ? 1 : 0)),   // q = stamina*2 + exhausted flag
+    sh: [r2(sh.x), r2(sh.y), r2(sh.z), r2(sh.vx), r2(sh.vy), r2(sh.vz), sh.live ? 1 : 0] };
+  if (full || mk !== r.mk) { r.mk = mk; o.sc = m.sc; o.g = m.g; o.gno = m.gno; o.mt = Math.floor(m.mt); o.srv = m.srv }            // score / games / clock only when they change (client keeps the last values)
+  return o;
+}
+let lastT = performance.now(), acc = 0;
+setInterval(() => {
+  const now = performance.now(); acc = Math.min(acc + (now - lastT) / 1000, .25); lastT = now; let steps = 0;
+  while (acc >= STEP) { acc -= STEP; steps++; for (const r of rooms.values()) { if (!r.m || r.done) continue;
+    for (const p of r.m.P) if (p.inT && now - p.inT > 700) { p.mx = p.mz = 0; p.dash = 0 }   // no input for 0.7 s (tab hidden / connection stalled): stop instead of running on
+    r.m.tick(STEP) } }
+  if (steps) for (const r of rooms.values()) { if (!r.m || r.done) continue;
+    r.sn = (r.sn || 0) + steps; if (r.sn < (r.m.paused ? 15 : SNAP_EVERY)) continue; r.sn = 0; r.sf = (r.sf || 0) + 1;
+    io.to(r.id).volatile.emit('s', snap(r, r.sf % 15 === 1)) }
+}, 8);
 setInterval(() => { for (const [k, v] of sess) if (!v.online && !v.room && Date.now() - v.seen > 600000) sess.delete(k) }, 60000);
 const PORT = process.env.PORT || 3000; srv.listen(PORT, () => console.log('Badminton Arena server on :' + PORT));

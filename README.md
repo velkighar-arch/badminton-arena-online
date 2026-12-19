@@ -46,3 +46,10 @@ npm run test:e2e    # two real browser instances: friend room + invite link + re
 
 ## Known limitations
 Placeholder characters; no foot-IK (feet can slide slightly); no change of ends between games, no "let", no racket-net-touch fault; no accounts/leaderboard/database; no lag compensation beyond interpolation; not load-tested.
+
+## Mobile / multiplayer update (changes)
+* **Server (`server.js`)**: fixed 60 Hz simulation driven by real elapsed time (no slow-down when the host is busy); compact 30 Hz snapshots (score/clock only when they change, 2-decimal numbers, no per-message compression); inputs validated and zeroed after 0.7 s of silence; `pg` ping for RTT; room codes tolerate lowercase/spaces/dashes.
+* **Client (`public/netsync.js`, `public/index.html`)**: remote players and the shuttle are drawn from a short snapshot buffer (adaptive 70-160 ms, Hermite for the shuttle); own player is predicted locally and gently reconciled; inputs are sent on change + 4 Hz heartbeat; WebSocket first, polling fallback; Training vs AI keeps its original code path.
+* **Friend rooms**: the *Ready* button is re-enabled in every new room (it stayed disabled after the first match, so a second invite could not start).
+* **Mobile**: camera framing shows the whole court at 4:3 .. 21:9, controls scale with screen height and respect notches/safe areas, button spacing re-laid out, automatic quality reduction on slow phones.
+* **Characters**: `male.glb` / `female.glb` replaced by generated low-poly players (see `ASSETS_LICENSES.md`).

@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/rules.js && node test/run.js && node test/assets-check.js",
+    "test": "node test/rules.js && node test/netsync.js && node test/run.js && node test/assets-check.js",
     "test:ui": "bash test/run-ui.sh",
     "test:e2e": "bash test/e2e-room.sh"
   },
