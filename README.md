@@ -53,3 +53,6 @@ Placeholder characters; no foot-IK (feet can slide slightly); no change of ends 
 * **Friend rooms**: the *Ready* button is re-enabled in every new room (it stayed disabled after the first match, so a second invite could not start).
 * **Mobile**: camera framing shows the whole court at 4:3 .. 21:9, controls scale with screen height and respect notches/safe areas, button spacing re-laid out, automatic quality reduction on slow phones.
 * **Characters**: `male.glb` / `female.glb` replaced by generated low-poly players (see `ASSETS_LICENSES.md`).
+
+## Mobile screen / camera fix (iOS Safari)
+Canvas, renderer buffer and camera aspect are now measured from the canvas' own on-screen box (ResizeObserver + visualViewport + orientationchange + per-frame check) instead of `innerWidth/innerHeight`, which differ from the fixed 100% box on iOS Safari while the toolbars move. Also: continuous FOV, camera snaps to the follow position when a match starts, iOS pinch/double-tap/input-focus zoom blocked, compact menu on short landscape screens.

@@ -9,9 +9,11 @@
 :root{--bg:#0a1424;--fg:#f4f7fb;--ac:#3ee0a8;--hot:#ff8a3d;--bs:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--fg:#f4f7fb}}
 :root[data-theme="dark"]{--bg:#0a1424;--fg:#f4f7fb}
-html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+body{position:fixed;inset:0;width:100%}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+button,input{touch-action:manipulation}
 .o{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 #menu{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 70%);align-items:flex-start;padding-left:max(7vw,calc(env(safe-area-inset-left,0px) + 14px))}
 h1{margin:0;font-size:clamp(28px,6vw,54px);line-height:1;font-weight:900;font-style:italic;letter-spacing:-1px}
@@ -40,9 +42,14 @@ button{font:inherit;color:var(--fg);border:0;cursor:pointer;touch-action:none}
 #bt [data-k=dash]{right:173px;bottom:69px;width:62px;height:62px}
 #stb{position:absolute;right:172px;bottom:138px;width:64px;height:6px;background:#ffffff30;border-radius:3px}
 #stb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:3px}
+/* short landscape screens (phones with Safari bars): compact menu so nothing is cut off, no scrolling */
+@media (max-height:400px){#menu,#cus{gap:5px;justify-content:center}#menu h1{font-size:clamp(20px,3.6vw,30px);margin:0}#menu .mb,#cus .mb{padding:6px 14px;font-size:14px;border-radius:10px}#mg{gap:5px}#mg .mb{padding:6px 8px;font-size:13px}#mg input,#nick{padding:6px 9px;border-radius:10px}#menu>small{display:none}#cr{transform:scale(.8);transform-origin:right top}.o h2{margin:0}}
+@media (max-height:330px){#menu{gap:2px;padding-top:0;padding-bottom:0}#mg{gap:4px}#mg .mb{padding:4px 8px}#mg input,#nick{padding:4px 9px}#menu h1{font-size:18px}}
+@media (pointer:coarse){#menu>small{display:none}}
 #rot{display:none;z-index:9;background:var(--bg);font-size:18px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 .row{display:flex;gap:8px}#mg{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:clamp(300px,calc(100vw - 340px),470px)}#mg .mb{min-width:0;padding:9px 10px;font-size:14px;text-align:center}
+#mg input,#nick,#num{font-size:16px!important}   /* iOS Safari zooms the whole page when a field smaller than 16px gets focus */
 #mg input,#nick{min-width:0;font:inherit;padding:9px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:var(--fg);text-transform:uppercase}#nick{text-transform:none}.sp{grid-column:span 2}
 #menu h1{font-size:clamp(24px,5vw,40px)}#lpl{font-size:18px;line-height:1.7}#lc{letter-spacing:6px}#conn{position:fixed;top:0;left:0;right:0;padding:8px;background:#b3261e;text-align:center;z-index:20;font-size:14px}
 #cr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:10px;align-items:center;background:#0a1424d0;border:1px solid #ffffff2a;border-radius:16px;padding:8px 10px;z-index:3}
@@ -239,8 +246,9 @@ function simTo(h=1.2){const q=sh.p.clone(),v=sh.v.clone();for(let n=0;n<400&&q.y
 function upd(dt){if(!NET)return;if(LOCAL){if(!PAUSED){aiThink(dt);LOCAL.tick(dt)}snap=LOCAL.snapshot();snapT=performance.now()}netUpd(dt)}
 // render
 let ct=0;
-const FQ={n:0,s:0,skip:4};
-function frame(t){requestAnimationFrame(frame);const rd=(t-frame.l)/1000||0,dt=Math.min(.033,rd);frame.l=t;RDT=rd;upd(dt);
+const FQ={n:0,s:0,skip:4};let camMenu=true;
+function frame(t){requestAnimationFrame(frame);if((++szN%8)===0){const c=E('c');if(c.clientWidth!==VW||c.clientHeight!==VH)size()}
+ const rd=(t-frame.l)/1000||0,dt=Math.min(.033,rd);frame.l=t;RDT=rd;upd(dt);
  if(st!=='menu'&&!PAUSED&&!window.NOAUTOQ&&rd>0&&rd<.5&&!document.hidden){if(FQ.skip>0)FQ.skip-=rd;else{FQ.n++;FQ.s+=rd;if(FQ.s>=3){const fps=FQ.n/FQ.s;FQ.n=0;FQ.s=0;if(fps<38&&Q>0){Q--;setQ();FQ.skip=2}}}}   // auto-lower graphics on slow phones (never raises it again)
 
  mod.forEach((o,i)=>{const p=pl[i];o.g.position.set(p.x,p.y,p.z);if(p.y>.06&&!o.air){o.air=1;if(st!=='menu')sfx('jump')}else if(p.y<.02&&o.air){o.air=0;if(st!=='menu')sfx('land')};const f=st==='menu'?(i?-1:1):p.s;o.g.rotation.y=f>0?Math.PI:0;if(o.u){o.u(p,dt);return}
@@ -248,12 +256,16 @@ function frame(t){requestAnimationFrame(frame);const rd=(t-frame.l)/1000||0,dt=M
   const sw=p.sw>0?Math.sin(p.sw/.3*Math.PI):0;o.arm.rotation.x=-1-1.9*sw;o.arm.rotation.z=.2;o.el.rotation.x=-.9+.6*sw;o.la.rotation.x=-.5-.8*sw;o.g.position.y+=Math.abs(Math.sin(p.ph))*.025*(1-air)})
  shG.position.copy(sh.p);if(sh.live&&sh.v.lengthSq()>1)shG.lookAt(sh.p.clone().add(sh.v));
  mark.visible=sh.live&&st==='rally';if(mark.visible){const q=simTo(.02);mark.position.set(q.x,.03,q.z)}
- if(st==='menu'){ct+=dt*.15;pl[0].x=-1.6;pl[0].z=1;pl[1].x=1.6;pl[1].z=1.4;sh.p.set(0,2,0);cam.position.set(Math.sin(ct)*7,2.4,Math.cos(ct)*7+1);cam.lookAt(0,1.2,1)}
- else{const p=pl[ME],cz=9+p.z*.5,tgt=V(p.x*.42,6.5,cz);cam.position.lerp(tgt,Math.min(1,dt*5));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
+ if(st==='menu'){ct+=dt*.15;pl[0].x=-1.6;pl[0].z=1;pl[1].x=1.6;pl[1].z=1.4;sh.p.set(0,2,0);cam.position.set(Math.sin(ct)*7,2.4,Math.cos(ct)*7+1);cam.lookAt(0,1.2,1);camMenu=true}
+ else{const p=pl[ME],cz=9+p.z*.5,tgt=V(p.x*.42,6.5,cz);if(camMenu){cam.position.copy(tgt);camMenu=false}else cam.position.lerp(tgt,Math.min(1,dt*5));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
   const look=V(p.x*.25,.2,cz-9.5);if(sh.live){look.x=lerp1(look.x,sh.p.x,.15);look.y=lerp1(look.y,Math.min(sh.p.y,4),.2);look.z=lerp1(look.z,sh.p.z,.15)}cam.lookAt(look)}   // framing keeps the whole court (own baseline to far baseline) in view
  if(window.DBGCAM){cam.position.copy(DBGCAM.p);cam.lookAt(DBGCAM.t)}R.render(S,cam)}
 const lerp1=(a,b,f)=>a+(b-a)*f;
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1.6?56:52;cam.updateProjectionMatrix();document.documentElement.style.setProperty('--fit',Math.max(.68,Math.min(1.15,innerHeight/440)).toFixed(3));R.setPixelRatio([1,Math.min(devicePixelRatio,1.5),Math.min(devicePixelRatio,2)][Q])}
+let VW=0,VH=0,szN=0;
+const camFov=a=>47+4*Math.max(0,Math.min(1,(1.9-a)/.5));   // continuous in the aspect ratio: no zoom jump when the viewport changes
+function size(){const cv=E('c'),r=cv.getBoundingClientRect(),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));VW=w;VH=h;
+ const d=window.devicePixelRatio||1;R.setPixelRatio([1,Math.min(d,1.5),Math.min(d,2)][Q]);R.setSize(w,h,false);   // buffer size always equals the on-screen canvas box -> no stretching / zoom
+ cam.aspect=w/h;cam.fov=camFov(cam.aspect);cam.updateProjectionMatrix();document.documentElement.style.setProperty('--fit',Math.max(.68,Math.min(1.15,h/440)).toFixed(3))}
 function setQ(){R.shadowMap.enabled=Q>0;R.shadowMap.type=Q>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;L.shadow.mapSize.set(Q>1?2048:1024,Q>1?2048:1024);if(L.shadow.map){L.shadow.map.dispose();L.shadow.map=null}L.castShadow=Q>0;S.traverse(o=>{if(o.material)o.material.needsUpdate=true});E('gq').textContent='Graphics: '+['Low','Medium','High'][Q];size()}
 E('gq').onclick=()=>{Q=(Q+1)%3;setQ()};
 E('bsz').onclick=()=>{BS=BS===1?1.25:BS===1.25?.8:1;document.documentElement.style.setProperty('--bs',BS);E('bsz').textContent='Button size: '+(BS===1?'Medium':BS>1?'Large':'Small')};
@@ -376,6 +388,13 @@ E('ct').onclick=()=>show('cpn',true);E('cx').onclick=()=>show('cpn',false);
 function audSave(){try{localStorage.setItem('aud',JSON.stringify(AUD))}catch(e){}vol();E('tm').style.opacity=AUD.m?1:.4;E('ts').style.opacity=AUD.s?1:.4;E('pm2').textContent=(AUD.m||AUD.s)?'🔊':'🔇';E('stm').textContent='Music: '+(AUD.m?'On':'Off');E('sts').textContent='Sound: '+(AUD.s?'On':'Off')}
 E('tm').onclick=()=>{AUD.m^=1;audSave()};E('ts').onclick=()=>{AUD.s^=1;audSave()};E('pm2').onclick=()=>{AUD.m=AUD.s=(AUD.m||AUD.s)?0:1;audSave()};audSave();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));if(window.visualViewport)visualViewport.addEventListener('resize',size);setQ();requestAnimationFrame(frame);
+addEventListener('resize',size);addEventListener('pageshow',size);
+addEventListener('orientationchange',()=>{[60,250,600,1200].forEach(t=>setTimeout(size,t))});            // iOS reports the final size late after rotating
+if(window.visualViewport){visualViewport.addEventListener('resize',size);visualViewport.addEventListener('scroll',()=>{if(visualViewport.offsetTop||visualViewport.offsetLeft)scrollTo(0,0)})}
+if(window.ResizeObserver)new ResizeObserver(size).observe(E('c'));                                           // address-bar collapse / expand changes the fixed box without a window resize
+['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));   // iOS pinch zoom
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&!/^(INPUT|BUTTON|TEXTAREA|A)$/.test(e.target.tagName||''))e.preventDefault();lastTap=n},{passive:false});   // iOS double-tap zoom
+addEventListener('scroll',()=>scrollTo(0,0));setQ();requestAnimationFrame(frame);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 </script></body></html>
