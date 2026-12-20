@@ -56,3 +56,6 @@ Placeholder characters; no foot-IK (feet can slide slightly); no change of ends 
 
 ## Mobile screen / camera fix (iOS Safari)
 Canvas, renderer buffer and camera aspect are now measured from the canvas' own on-screen box (ResizeObserver + visualViewport + orientationchange + per-frame check) instead of `innerWidth/innerHeight`, which differ from the fixed 100% box on iOS Safari while the toolbars move. Also: continuous FOV, camera snaps to the follow position when a match starts, iOS pinch/double-tap/input-focus zoom blocked, compact menu on short landscape screens.
+
+## Camera update (close third-person)
+`public/index.html` only: follow camera is 3.2 m high, 3.4 m behind the controlled player, looks at a fixed point 8 m ahead (no shuttle tracking), x/z clamped inside the arena, FOV 52 (slightly wider on narrow screens); hemisphere light 0.85 -> 1.0 for a brighter court/skin tone. Constants: `CAMH`, `CAMB`, `CAML`.
