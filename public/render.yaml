@@ -1,0 +1,12 @@
+# Render Blueprint: New + > Blueprint > pick this repo. (Or create a "Web Service" by hand with the same settings.)
+services:
+  - type: web
+    name: badminton-arena
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
