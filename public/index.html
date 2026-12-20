@@ -30,18 +30,18 @@ button{font:inherit;color:var(--fg);border:0;cursor:pointer;touch-action:none}
 #toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:clamp(22px,5vw,40px);font-weight:900;font-style:italic;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s;white-space:nowrap}
 #js{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff3a;pointer-events:auto;transform:scale(calc(var(--bs)*var(--fit,1)));transform-origin:left bottom}
 #kn{position:absolute;left:45px;top:45px;width:50px;height:50px;border-radius:50%;background:#ffffff66}
-#bt{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:240px;height:240px;transform:scale(calc(var(--bs)*var(--fit,1)));transform-origin:right bottom}
-#bt button{position:absolute;border-radius:50%;background:#0a1424b8;border:2px solid #ffffff44;font-weight:800;font-size:12px;pointer-events:auto;padding:0;touch-action:none}
+#bt{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:200px;height:270px;transform:scale(calc(var(--bs)*var(--fit,1)));transform-origin:right bottom}
+#bt button{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:50%;background:#0a1424c4;color:#fff;border:2px solid #ffffff55;font-weight:800;font-size:11px;line-height:1;letter-spacing:.2px;pointer-events:auto;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+#bt button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#bt button span{pointer-events:none}
 #bt button.on{background:var(--hot);color:#2a1200}
-#bt [data-k=smash]{right:0;bottom:0;width:92px;height:92px;background:#ff8a3dcc;color:#2a1200;font-size:16px}
-#bt [data-k=clear]{right:108px;bottom:8px;width:64px;height:64px}
-#bt [data-k=drop]{right:86px;bottom:80px;width:64px;height:64px}
-#bt [data-k=lift]{right:8px;bottom:104px;width:64px;height:64px}
-#bt [data-k=net]{right:97px;bottom:155px;width:58px;height:58px}
-#bt [data-k=jump]{right:17px;bottom:177px;width:58px;height:58px}
-#bt [data-k=dash]{right:173px;bottom:69px;width:62px;height:62px}
-#stb{position:absolute;right:172px;bottom:138px;width:64px;height:6px;background:#ffffff30;border-radius:3px}
-#stb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:3px}
+#bt [data-k=smash]{right:0;bottom:0;width:100px;height:100px;background:#ff8a3dd9;color:#2a1200;border-color:#ffd2a8;font-size:14px}
+#bt [data-k=smash] svg{width:36px;height:36px}
+#bt [data-k=clear]{right:115px;bottom:7px;width:70px;height:70px}
+#bt [data-k=drop]{right:93px;bottom:85px;width:70px;height:70px}
+#bt [data-k=lift]{right:5px;bottom:113px;width:70px;height:70px}
+#bt [data-k=net]{right:103px;bottom:165px;width:66px;height:66px}
+#bt [data-k=jump]{right:13px;bottom:199px;width:66px;height:66px}
 /* short landscape screens (phones with Safari bars): compact menu so nothing is cut off, no scrolling */
 @media (max-height:400px){#menu,#cus{gap:5px;justify-content:center}#menu h1{font-size:clamp(20px,3.6vw,30px);margin:0}#menu .mb,#cus .mb{padding:6px 14px;font-size:14px;border-radius:10px}#mg{gap:5px}#mg .mb{padding:6px 8px;font-size:13px}#mg input,#nick{padding:6px 9px;border-radius:10px}#menu>small{display:none}#cr{transform:scale(.8);transform-origin:right top}.o h2{margin:0}}
 @media (max-height:330px){#menu{gap:2px;padding-top:0;padding-bottom:0}#mg{gap:4px}#mg .mb{padding:4px 8px}#mg input,#nick{padding:4px 9px}#menu h1{font-size:18px}}
@@ -105,9 +105,7 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
  <div id="inf"></div><div id="toast"></div>
  <button id="pm">☰</button><button id="pm2">🔊</button>
  <div id="js"><div id="kn"></div></div>
- <div id="bt"><div id="stb"><i id="stf"></i></div>
-  <button data-k="smash">Smash</button><button data-k="clear">Clear</button><button data-k="drop">Drop</button>
-  <button data-k="lift">Lift</button><button data-k="net">Net</button><button data-k="jump">Jump</button><button data-k="dash">Dash</button></div>
+ <div id="bt"><button data-k="smash" aria-label="Smash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 9-13h-6z" fill="currentColor"/></svg><span>Smash</span></button><button data-k="clear" aria-label="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19C6 3 18 3 21 15"/><path d="M17 13.5l4 2 1-4.5"/></svg><span>Clear</span></button><button data-k="drop" aria-label="Drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c6 0 11 2 15 11"/><path d="M13.5 16.5l4.5 2 .7-4.8"/></svg><span>Drop</span></button><button data-k="lift" aria-label="Lift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></svg><span>Lift</span></button><button data-k="net" aria-label="Net"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1.5"/><path d="M3 12.5h18M9 7v11M15 7v11"/></svg><span>Net</span></button><button data-k="jump" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6"/><path d="M6 18l6-6 6 6"/></svg><span>Jump</span></button></div>
 </div>
 <div id="end" class="o" hidden><h1 id="res"></h1><div id="fin" style="font-size:20px"></div>
  <div class="row"><button class="mb" id="tomenu" style="text-align:center">🏠 Home</button><button class="mb go" id="again" style="text-align:center">↻ Play again</button><button class="mb" id="newopp" hidden style="text-align:center">🔎 New opponent</button></div></div>
@@ -257,12 +255,12 @@ function frame(t){requestAnimationFrame(frame);if((++szN%8)===0){const c=E('c');
  shG.position.copy(sh.p);if(sh.live&&sh.v.lengthSq()>1)shG.lookAt(sh.p.clone().add(sh.v));
  mark.visible=sh.live&&st==='rally';if(mark.visible){const q=simTo(.02);mark.position.set(q.x,.03,q.z)}
  if(st==='menu'){ct+=dt*.15;pl[0].x=-1.6;pl[0].z=1;pl[1].x=1.6;pl[1].z=1.4;sh.p.set(0,2,0);cam.position.set(Math.sin(ct)*7,2.4,Math.cos(ct)*7+1);cam.lookAt(0,1.2,1);camMenu=true}
- else{const p=pl[ME],cz=9+p.z*.5,tgt=V(p.x*.42,6.5,cz);if(camMenu){cam.position.copy(tgt);camMenu=false}else cam.position.lerp(tgt,Math.min(1,dt*5));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
-  const look=V(p.x*.25,.2,cz-9.5);if(sh.live){look.x=lerp1(look.x,sh.p.x,.15);look.y=lerp1(look.y,Math.min(sh.p.y,4),.2);look.z=lerp1(look.z,sh.p.z,.15)}cam.lookAt(look)}   // framing keeps the whole court (own baseline to far baseline) in view
+ else{const p=pl[ME],cz=9+p.z,tgt=V(p.x*.42,4.8,cz);if(camMenu){cam.position.copy(tgt);camMenu=false}else cam.position.lerp(tgt,Math.min(1,dt*5));shake=Math.max(0,shake-dt*2.5);cam.position.y+=shake*.15*Math.sin(t*.05);
+  const look=V(p.x*.25,.2,cz-12);if(sh.live){look.x=lerp1(look.x,sh.p.x,.15);look.y=lerp1(look.y,Math.min(sh.p.y,4),.2);look.z=lerp1(look.z,sh.p.z,.15)}cam.lookAt(look)}   // framing keeps the whole court (own baseline to far baseline) in view
  if(window.DBGCAM){cam.position.copy(DBGCAM.p);cam.lookAt(DBGCAM.t)}R.render(S,cam)}
 const lerp1=(a,b,f)=>a+(b-a)*f;
 let VW=0,VH=0,szN=0;
-const camFov=a=>47+4*Math.max(0,Math.min(1,(1.9-a)/.5));   // continuous in the aspect ratio: no zoom jump when the viewport changes
+const camFov=a=>42+3*Math.max(0,Math.min(1,(1.9-a)/.5));   // continuous in the aspect ratio: no zoom jump when the viewport changes
 function size(){const cv=E('c'),r=cv.getBoundingClientRect(),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));VW=w;VH=h;
  const d=window.devicePixelRatio||1;R.setPixelRatio([1,Math.min(d,1.5),Math.min(d,2)][Q]);R.setSize(w,h,false);   // buffer size always equals the on-screen canvas box -> no stretching / zoom
  cam.aspect=w/h;cam.fov=camFov(cam.aspect);cam.updateProjectionMatrix();document.documentElement.style.setProperty('--fit',Math.max(.68,Math.min(1.15,h/440)).toFixed(3))}
