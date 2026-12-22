@@ -5,6 +5,7 @@ app.get('/manifest.webmanifest', (q, r) => r.type('application/manifest+json').s
 app.get('/sw.js', (q, r) => r.set('Cache-Control', 'no-cache').type('application/javascript').sendFile(path.join(__dirname, 'public', 'sw.js')));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 const srv = http.createServer(app), io = new Server(srv, { pingInterval: 4000, pingTimeout: 8000, maxHttpBufferSize: 1e4, perMessageDeflate: false });
+const CHAT_MAX = 80;
 const rooms = new Map(), sess = new Map(), Q = { 1: [], 2: [] }, RESUME_MS = +process.env.RESUME_MS || 30000;
 const clean = s => String(s || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 14);
 const mkCode = () => { let c; do { c = Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[crypto.randomInt(32)]).join('') } while (rooms.has(c)); return c };
@@ -70,6 +71,16 @@ io.on('connection', s => {
   s.on('in', d => { const ss = ses(s), r = ss && rooms.get(ss.room); if (!r || !r.m || !d) return; const p = r.m.P[ss.idx]; if (!p) return; const mx = +d.mx, mz = +d.mz; p.mx = isFinite(mx) ? Math.max(-1, Math.min(1, mx)) : 0; p.mz = isFinite(mz) ? Math.max(-1, Math.min(1, mz)) : 0; p.dash = d.d ? 1 : 0; p.inT = performance.now() });
   s.on('pg', cb => { if (typeof cb === 'function') cb() });     // app-level ping: the client measures round-trip time for movement prediction
   s.on('act', d => { const ss = ses(s), r = ss && rooms.get(ss.room); if (!r || !r.m || r.done || !d) return; r.m.act(ss.idx, d.k, d.ax == null ? null : +d.ax) });
+  // ---- in-match chat: only for players who are members of an active (running, not finished) online match; identity comes from the server session, never from the client
+  s.on('chat', d => {
+    const ss = ses(s), r = ss && rooms.get(ss.room);
+    if (!r || !r.m || r.done || !r.pl.includes(ss.tk) || !s.rooms.has(r.id) || !d || typeof d.t !== 'string') return;
+    const now = Date.now(); ss.chT = (ss.chT || []).filter(t => now - t < 10000);
+    if (ss.chT.length >= 5 || now - (ss.chL || 0) < 600) { s.emit('chaterr', 'rate'); return }               // max 5 messages / 10 s, min 0.6 s apart
+    const t = Array.from(d.t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, CHAT_MAX).join('');
+    if (!t) return; ss.chT.push(now); ss.chL = now;
+    io.to(r.id).emit('chat', { i: ss.idx, n: ss.name, t });
+  });
   s.on('cancel', () => { const ss = ses(s); ss && leave(ss) }); s.on('leave', () => { const ss = ses(s); ss && leave(ss) });
   s.on('disconnect', () => {
     const ss = ses(s); if (!ss || ss.sid !== s.id) return; ss.online = false; ss.seen = Date.now();

@@ -61,6 +61,47 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
 .cfp{position:absolute;top:-8%;font-size:26px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff6;padding:0;min-width:0}.sw.on{border-color:#fff;box-shadow:0 0 0 3px var(--ac)}
 #cus{background:linear-gradient(90deg,#0a1424ee 0%,#0a142400 65%);align-items:flex-start;padding-left:max(7vw,calc(env(safe-area-inset-left,0px) + 14px))}
+/* ===== Customize Controls (custom layout is applied only when the player saved one; otherwise the original CSS layout is untouched) ===== */
+#bt.cust{right:0;bottom:0;left:0;top:0;width:auto;height:auto;transform:none;pointer-events:none}
+#bt.cust button{right:auto;bottom:auto}
+#bt.cust #stb{right:auto;bottom:auto}
+#ctl{display:block;background:#0a1424d8;z-index:30}
+#ctl>*{position:absolute}
+#car{border:2px dashed #3ee0a855;border-radius:14px;pointer-events:none}
+#cjs{border-radius:50%;background:#ffffff14;border:2px solid #ffffff3a;pointer-events:none}
+#csb{display:flex;align-items:center;justify-content:center;gap:10px;background:#0a1424cc;border:1px solid #ffffff30;border-radius:14px;color:#ffffff99;font-weight:800;pointer-events:none}
+#cpm{display:flex;gap:8px;pointer-events:none}#cpm i{width:40px;height:40px;border-radius:50%;background:#0a1424cc;display:flex;align-items:center;justify-content:center;font-style:normal;color:#ffffff99}
+#cbs,#cbs .cb{touch-action:none}
+.cb{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0a1424d0;border:2px solid #ffffff66;color:#f4f7fb;font-weight:800;padding:0;touch-action:none;box-sizing:border-box}
+.cb[data-k=smash]{background:#ff8a3dcc;color:#2a1200}
+.cb.sel{outline:3px solid var(--ac);outline-offset:2px}
+.cb.hid{opacity:.38;border-style:dashed}
+.cb.ov{border-color:#ff5a5a}
+#cpl{left:calc(8px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));width:min(260px,34vw);overflow:auto;background:#0a1424ee;border:1px solid #ffffff2a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12px;text-align:left;z-index:2}
+#cpl .cr{display:flex;gap:5px;align-items:center;justify-content:space-between}
+#cpl .cr>*{flex:1}
+.cb2{padding:6px 4px;border-radius:9px;border:1px solid #ffffff40;background:#ffffff18;color:var(--fg);font:inherit;font-weight:700;font-size:12px}
+.cb2.go{background:var(--ac);color:#04281c;border-color:transparent}
+#cch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#cch .cb2{padding:6px 0;font-size:11px}#cch .cb2.sel{background:var(--ac);color:#04281c}#cch .cb2.off{opacity:.5;text-decoration:line-through}
+#cpl label{display:flex;align-items:center;gap:6px}#cpl label input{flex:1;min-width:0}
+#cpl small{opacity:.7;font-size:11px}
+/* ===== In-match chat ===== */
+#chb{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:40px;border-radius:50%;background:#0a1424cc;pointer-events:auto;font-size:18px;padding:0}
+#chn{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;border-radius:9px;background:#ff4d4d;color:#fff;font:700 11px/17px system-ui;font-style:normal;padding:0 4px;box-sizing:border-box}
+#cht{position:fixed;left:calc(56px + env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 12px);max-width:34vw;padding:5px 9px;border-radius:12px;background:#0a1424e6;border:1px solid #ffffff30;font-size:12px;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#chp,#cpl{box-sizing:border-box}
+#chp{position:fixed;display:flex;flex-direction:column;gap:5px;background:#0a1424f0;border:1px solid #ffffff30;border-radius:14px;padding:8px;pointer-events:auto;z-index:6;text-align:left}
+#chp .hd{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+#chp .hd button{width:30px;height:30px;border-radius:50%;background:#ffffff1a;font-size:14px;padding:0}
+#chl{flex:1;min-height:40px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:2px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.cm{max-width:86%;padding:5px 9px;border-radius:12px;font-size:13px;line-height:1.25;word-break:break-word;background:#22345a}
+.cm b{display:block;font-size:10px;opacity:.75;margin-bottom:1px}
+.cm.me{align-self:flex-end;background:var(--ac);color:#04281c;border-bottom-right-radius:4px}.cm:not(.me){align-self:flex-start;border-bottom-left-radius:4px}
+.cm.sys{align-self:center;background:none;font-size:11px;opacity:.7}
+#chq{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;touch-action:pan-x;-webkit-overflow-scrolling:touch;flex:none;padding-bottom:2px}#chq button{flex:none;white-space:nowrap;padding:5px 8px;border-radius:12px;background:#ffffff1c;border:1px solid #ffffff30;color:var(--fg);font-size:11px;font-weight:700}
+#chs{display:flex;gap:5px}#chi{flex:1;min-width:0;padding:7px 9px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:var(--fg);font:inherit;font-size:16px!important}
+#chg{padding:0 12px;border-radius:10px;background:var(--ac);color:#04281c;font-weight:800}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="menu" class="o">
@@ -88,7 +129,8 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
  <button class="mb" id="pleave" style="text-align:center">Leave match</button></div>
 <div id="set" class="o" hidden style="background:#0a1424f6"><h1 style="font-size:clamp(22px,4vw,34px)">Settings</h1>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(440px,90vw)"><button class="mb" id="gq" style="text-align:center">Graphics: Medium</button><button class="mb" id="bsz" style="text-align:center">Button size: Medium</button>
- <button class="mb" id="stm" style="text-align:center">Music: On</button><button class="mb" id="sts" style="text-align:center">Sound: On</button><button class="mb sp" id="inst" style="text-align:center">📲 Install app (Home Screen)</button></div>
+ <button class="mb" id="stm" style="text-align:center">Music: On</button><button class="mb" id="sts" style="text-align:center">Sound: On</button><button class="mb" id="ctlb" style="text-align:center;grid-column:1/-1">🎮 Customize Controls</button>
+ <button class="mb sp" id="inst" style="text-align:center">📲 Install app (Home Screen)</button></div>
  <button class="mb go" id="setx" style="text-align:center">Back</button></div>
 <div id="cus" class="o" hidden><h1 style="font-size:clamp(22px,4vw,34px)">Customize Player</h1><small>Gender</small>
  <div class="row"><button class="mb" id="gm" style="min-width:110px;text-align:center">Male</button><button class="mb" id="gf" style="min-width:110px;text-align:center">Female</button></div>
@@ -104,6 +146,8 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
  <div id="sb"><b id="nb0">YOU</b><span id="s0">0</span><i>:</i><span id="s1">0</span><b id="nb1">AI</b></div>
  <div id="inf"></div><div id="toast"></div>
  <button id="pm">☰</button><button id="pm2">🔊</button>
+ <button id="chb" hidden aria-label="Chat">💬<i id="chn" hidden></i></button><div id="cht" hidden></div>
+ <div id="chp" hidden><div class="hd"><span>Chat</span><button id="chx" aria-label="Close chat">✕</button></div><div id="chl"></div><div id="chq"></div><div id="chs"><input id="chi" maxlength="80" placeholder="Message…" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button id="chg">Send</button></div></div>
  <div id="js"><div id="kn"></div></div>
  <div id="bt"><div id="stb"><i id="stf"></i></div>
   <button data-k="smash">Smash</button><button data-k="clear">Clear</button><button data-k="drop">Drop</button>
@@ -111,6 +155,11 @@ a.mb{display:block;text-align:center;text-decoration:none;color:inherit}
 </div>
 <div id="end" class="o" hidden><h1 id="res"></h1><div id="fin" style="font-size:20px"></div>
  <div class="row"><button class="mb" id="tomenu" style="text-align:center">🏠 Home</button><button class="mb go" id="again" style="text-align:center">↻ Play again</button><button class="mb" id="newopp" hidden style="text-align:center">🔎 New opponent</button></div></div>
+<div id="ctl" class="o" hidden><div id="car"></div><div id="cjs"></div><div id="csb"><b>YOU</b> 0 : 0 <b>OPP</b></div><div id="cpm"><i>☰</i><i>🔊</i></div><div id="cbs"></div>
+ <div id="cpl"><div class="cr"><button class="cb2 go" id="csv">Save</button><button class="cb2" id="ccn">Cancel</button><button class="cb2" id="crs">Reset</button></div>
+  <div id="cch"></div><div class="cr"><b id="csn">Smash</b><button class="cb2" id="chd">Hide</button></div>
+  <label>Size <input id="csz" type="range" min=".6" max="1.6" step=".05"></label><label>Spacing <input id="cgp" type="range" min=".7" max="1.5" step=".05"></label>
+  <small>Drag a button to move it. Tap a button or a name to select it.</small></div></div>
 <div id="rot" class="o">📱 ফোন আড়াআড়ি (Landscape) করে ঘোরান</div>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/GLTFLoader.js"></script><script src="vendor/SkeletonUtils.js"></script><script src="chars.js"></script>
@@ -399,4 +448,77 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.sca
 let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&!/^(INPUT|BUTTON|TEXTAREA|A)$/.test(e.target.tagName||''))e.preventDefault();lastTap=n},{passive:false});   // iOS double-tap zoom
 addEventListener('scroll',()=>scrollTo(0,0));setQ();requestAnimationFrame(frame);
 document.addEventListener('contextmenu',e=>e.preventDefault());
+</script>
+<script>
+// ===== Customize Controls + in-match Chat (added as a separate block; it only reads existing globals: E, NET, LOCAL, ME, sock, show, note) =====
+(function(){'use strict';
+const KEYS=['smash','clear','drop','lift','net','jump','dash'],LAB={smash:'Smash',clear:'Clear',drop:'Drop',lift:'Lift',net:'Net',jump:'Jump',dash:'Dash'},
+ DEF={smash:[0,0,92,16],clear:[108,8,64,12],drop:[86,80,64,12],lift:[8,104,64,12],net:[97,155,58,12],jump:[17,177,58,12],dash:[173,69,62,12]},   // [right,bottom,diameter,font] of the default layout in #bt (unscaled px)
+ SK='ba_ctl1',cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.appendChild(probe);
+const safe=()=>{const c=getComputedStyle(probe);return{t:parseFloat(c.paddingTop)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0,l:parseFloat(c.paddingLeft)||0}};
+const vp=()=>{const r=E('c').getBoundingClientRect();return[r.width||innerWidth,r.height||innerHeight]};
+const FS=()=>{const cs=getComputedStyle(document.documentElement);return(parseFloat(cs.getPropertyValue('--bs'))||1)*(parseFloat(cs.getPropertyValue('--fit'))||1)};
+// permitted control area: right of the joystick, below the score / menu buttons, inside the screen and the safe areas
+function area(){const[w,h]=vp(),s=safe(),f=FS();return{w,h,f,s,l:Math.max(.36*w,s.l+16+140*f+12),t:s.t+74,r:w-s.r-4,b:h-s.b-4}}
+function defaults(){const a=area(),o={g:1,b:{}};KEYS.forEach(k=>{const d=DEF[k];o.b[k]={x:(a.w-a.s.r-12-(d[0]+d[2]/2)*a.f)/a.w,y:(a.h-a.s.b-10-(d[1]+d[2]/2)*a.f)/a.h,s:1,h:0}});return o}
+const cen=()=>{const d=defaults();return[KEYS.reduce((t,k)=>t+d.b[k].x,0)/7,KEYS.reduce((t,k)=>t+d.b[k].y,0)/7]};   // spacing scales around the centre of the default cluster
+function geo(st,k,a,c){const d=DEF[k],b=st.b[k],g=st.g,D=d[2]*a.f*b.s,r=D/2;let x=(c[0]+(b.x-c[0])*g)*a.w,y=(c[1]+(b.y-c[1])*g)*a.h;return{x:cl(x,a.l+r,a.r-r),y:cl(y,a.t+r,a.b-r),D,fs:d[3]*a.f*b.s}}
+function load(){try{const v=JSON.parse(localStorage.getItem(SK));if(!v||v.v!==1||!v.b)return null;const o=defaults();o.g=cl(+v.g||1,.7,1.5);KEYS.forEach(k=>{const b=v.b[k];if(b&&isFinite(b.x)&&isFinite(b.y)){o.b[k]={x:cl(+b.x,0,1),y:cl(+b.y,0,1),s:cl(+b.s||1,.6,1.6),h:b.h?1:0}}});return o}catch(e){return null}}
+let saved=load();
+function applyCtl(){const bt=E('bt'),sb=E('stb');
+ if(!saved){bt.classList.remove('cust');bt.querySelectorAll('button').forEach(b=>b.style.cssText='');sb.style.cssText='';return}
+ const a=area(),c=cen();bt.classList.add('cust');
+ KEYS.forEach(k=>{const el=bt.querySelector('[data-k='+k+']');if(!el)return;if(saved.b[k].h){el.style.display='none';return}const g=geo(saved,k,a,c);el.style.cssText='display:block;left:'+(g.x-g.D/2)+'px;top:'+(g.y-g.D/2)+'px;width:'+g.D+'px;height:'+g.D+'px;font-size:'+g.fs+'px';});
+ if(saved.b.dash.h)sb.style.display='none';else{const g=geo(saved,'dash',a,c);sb.style.cssText='left:'+(g.x-32*a.f*saved.b.dash.s)+'px;top:'+(g.y-g.D/2-9*a.f)+'px;width:'+64*a.f*saved.b.dash.s+'px;height:'+6*a.f+'px'}}
+// ---------- editor ----------
+let ed=null,sel='smash',dirty=false;const cbs=E('cbs');
+KEYS.forEach(k=>{const b=document.createElement('button');b.className='cb';b.dataset.k=k;b.textContent=LAB[k];cbs.appendChild(b);
+ let drag=false;b.addEventListener('pointerdown',e=>{e.preventDefault();sel=k;drag=true;try{b.setPointerCapture(e.pointerId)}catch(_){}sync()});
+ b.addEventListener('pointermove',e=>{if(!drag||!ed)return;const a=area(),c=cen(),D=DEF[k][2]*a.f*ed.b[k].s,r=D/2,px=cl(e.clientX,a.l+r,a.r-r),py=cl(e.clientY,a.t+r,a.b-r);
+  ed.b[k].x=cl(c[0]+(px/a.w-c[0])/ed.g,0,1);ed.b[k].y=cl(c[1]+(py/a.h-c[1])/ed.g,0,1);dirty=true;render()});
+ const up=()=>{drag=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+const chips=E('cch');KEYS.forEach(k=>{const b=document.createElement('button');b.className='cb2';b.dataset.k=k;b.textContent=LAB[k];b.onclick=()=>{sel=k;sync()};chips.appendChild(b)});
+function render(){if(!ed)return;const a=area(),c=cen(),R={};
+ const set=(id,l,t,w,h)=>{const s=E(id).style;s.left=l+'px';s.top=t+'px';s.width=w+'px';s.height=h+'px'};
+ set('car',a.l,a.t,a.r-a.l,a.b-a.t);set('cjs',a.s.l+16,a.h-a.s.b-12-140*a.f,140*a.f,140*a.f);set('csb',a.w/2-110*a.f,a.s.t+6,220*a.f,44*a.f);
+ const pm=E('cpm').style;pm.right=(12+a.s.r)+'px';pm.top=(a.s.t+8)+'px';
+ KEYS.forEach(k=>{const el=cbs.querySelector('[data-k='+k+']'),g=geo(ed,k,a,c);R[k]=g;el.style.cssText='left:'+(g.x-g.D/2)+'px;top:'+(g.y-g.D/2)+'px;width:'+g.D+'px;height:'+g.D+'px;font-size:'+g.fs+'px';el.classList.toggle('sel',k===sel);el.classList.toggle('hid',!!ed.b[k].h)});
+ KEYS.forEach(k=>{let ov=false;if(!ed.b[k].h)KEYS.forEach(q=>{if(q!==k&&!ed.b[q].h&&Math.hypot(R[k].x-R[q].x,R[k].y-R[q].y)<(R[k].D+R[q].D)/2-1)ov=true});cbs.querySelector('[data-k='+k+']').classList.toggle('ov',ov)})}
+function sync(){if(!ed)return;chips.querySelectorAll('button').forEach(b=>{b.classList.toggle('sel',b.dataset.k===sel);b.classList.toggle('off',!!ed.b[b.dataset.k].h)});
+ E('csn').textContent=LAB[sel]+(ed.b[sel].h?' (hidden)':'');E('chd').textContent=ed.b[sel].h?'Show':'Hide';E('csz').value=ed.b[sel].s;E('cgp').value=ed.g;render()}
+function layoutPanel(){const a=area(),p=E('cpl').style;p.maxHeight=Math.max(120,a.h-a.s.b-12-140*a.f-8-(a.s.t+8)-4)+'px';p.width=Math.min(260,Math.max(190,a.l-a.s.l-18))+'px'}
+function openEd(){ed=JSON.parse(JSON.stringify(saved||defaults()));dirty=false;sel='smash';show('set',false);show('ctl',true);layoutPanel();sync()}
+function closeEd(){show('ctl',false);show('set',true);ed=null}
+E('ctlb').onclick=openEd;
+E('csz').oninput=()=>{ed.b[sel].s=cl(+E('csz').value,.6,1.6);dirty=true;render()};
+E('cgp').oninput=()=>{ed.g=cl(+E('cgp').value,.7,1.5);dirty=true;render()};
+E('chd').onclick=()=>{ed.b[sel].h=ed.b[sel].h?0:1;dirty=true;sync()};
+E('ccn').onclick=closeEd;
+E('csv').onclick=()=>{if(dirty){try{localStorage.setItem(SK,JSON.stringify({v:1,g:ed.g,b:ed.b}));saved=JSON.parse(JSON.stringify(ed));applyCtl()}catch(e){note('Could not save the layout (browser storage is blocked)')}}closeEd()};
+E('crs').onclick=()=>{if(!confirm('Reset all controls to the default layout?'))return;try{localStorage.removeItem(SK)}catch(e){}saved=null;applyCtl();ed=defaults();dirty=false;sel='smash';sync()};
+function relayout(){applyCtl();if(ed){layoutPanel();render()}placeChat()}
+addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,300));if(window.ResizeObserver)new ResizeObserver(relayout).observe(E('c'));
+// ---------- chat ----------
+const chb=E('chb'),chp=E('chp'),chl=E('chl'),chi=E('chi'),chn=E('chn'),cht=E('cht'),QUICK=['Hello!','Nice Shot!','Good Game!','Well Played!','Thank You!','Sorry!','Good Luck!',"Let's Play!"];
+let sig=null,unread=0,toastT=0;
+QUICK.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>sendChat(t);E('chq').appendChild(b)});
+const active=()=>!!NET&&!LOCAL&&!NET.over&&!E('hud').hidden;   // online matches only (never Training vs AI), hidden when the match ended or the player left
+function sendChat(t){t=String(t||'').trim();if(!t||!active()||!sock.connected)return;sock.emit('chat',{t:t.slice(0,80)});chi.value=''}
+function addMsg(cls,name,text){const d=document.createElement('div');d.className=('cm '+cls).trim();if(name){const b=document.createElement('b');b.textContent=name;d.appendChild(b)}d.appendChild(document.createTextNode(text));chl.appendChild(d);while(chl.children.length>40)chl.firstChild.remove();chl.scrollTop=chl.scrollHeight;return d}
+function clearChat(){chl.textContent='';unread=0;chn.hidden=true;cht.hidden=true}
+function closeChat(){chp.hidden=true}
+function placeChat(){if(chp.hidden)return;const a=area();let minL=a.w-a.s.r;KEYS.forEach(k=>{const el=E('bt').querySelector('[data-k='+k+']');if(el&&el.offsetParent!==null||el&&getComputedStyle(el).display!=='none'){const r=el.getBoundingClientRect();if(r.width)minL=Math.min(minL,r.left)}});
+ const left=a.s.l+16+140*a.f+10,room=minL-8-left,top=a.s.t+50,s=chp.style;
+ if(room>=190){s.left=left+'px';s.top=top+'px';s.width=Math.min(300,room)+'px';s.height=(a.h-a.s.b-8-top)+'px'}                                   // between joystick and buttons
+ else{const jt=a.h-a.s.b-12-140*a.f-8;s.left=(a.s.l+8)+'px';s.top=top+'px';s.width=Math.min(260,.42*a.w)+'px';s.height=Math.max(130,jt-top)+'px'}}       // compact: above the joystick
+chb.onclick=()=>{chp.hidden=!chp.hidden;if(!chp.hidden){unread=0;chn.hidden=true;cht.hidden=true;placeChat();chl.scrollTop=chl.scrollHeight}};
+E('chx').onclick=closeChat;E('chg').onclick=()=>sendChat(chi.value);
+['keydown','keyup','keypress'].forEach(ev=>chi.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'){e.preventDefault();sendChat(chi.value)}}));   // typing must never move the player / pause the game
+sock.on('chat',d=>{if(!active()||!d||typeof d.t!=='string')return;const me=d.i===ME;addMsg(me?'me':'',me?'':String(d.n||'?').slice(0,14),d.t.slice(0,80));
+ if(chp.hidden&&!me){unread++;chn.textContent=unread>9?'9+':unread;chn.hidden=false;cht.textContent=String(d.n||'?').slice(0,14)+': '+d.t.slice(0,80);cht.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>cht.hidden=true,3500)}});
+sock.on('chaterr',()=>{if(active())addMsg('sys','','Slow down a little')});
+setInterval(()=>{const on=active(),s=on?NET.n+'|'+NET.names.join('|'):null;chb.hidden=!on;if(!on){if(sig!==null||!chp.hidden){closeChat();clearChat()}sig=null}else if(sig!==s){if(sig===null)clearChat();sig=s}},250);
+applyCtl();
+})();
 </script></body></html>

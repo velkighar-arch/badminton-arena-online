@@ -59,3 +59,7 @@ Canvas, renderer buffer and camera aspect are now measured from the canvas' own 
 
 ## Camera update (close third-person)
 `public/index.html` only: follow camera is 3.2 m high, 3.4 m behind the controlled player, looks at a fixed point 8 m ahead (no shuttle tracking), x/z clamped inside the arena, FOV 52 (slightly wider on narrow screens); hemisphere light 0.85 -> 1.0 for a brighter court/skin tone. Constants: `CAMH`, `CAMB`, `CAML`.
+
+## Customize Controls + in-match Chat
+* **Customize Controls** (Settings -> Customize Controls, menu and pause): drag, resize, hide/show each action button, spacing slider, Save / Cancel / Reset. Layout is stored in `localStorage` (`ba_ctl1`); without a saved layout the original CSS layout is used unchanged. Buttons are kept inside a permitted area (right of the joystick, below the score/menu buttons, inside safe areas).
+* **Chat**: online matches only (Random 1v1/2v2, Friend Rooms 1v1/2v2), never Training vs AI. Server event `chat` -> broadcast `chat {i,n,t}`; sender identity comes from the server session, membership in the running match is checked, text is cut to 80 characters and control characters are removed, max 5 messages / 10 s and 0.6 s apart. Tests: `test/chat.js` (run via `test/run-chat.js`, part of `npm test`).
